@@ -3,6 +3,7 @@
 namespace DreamFactory\Core\Email\Models;
 
 use DreamFactory\Core\Email\Components\SupportsEmailParameters;
+use DreamFactory\Core\Email\Services\Local;
 use DreamFactory\Core\Models\BaseServiceConfigModel;
 
 class LocalEmailConfig extends BaseServiceConfigModel
@@ -26,6 +27,16 @@ class LocalEmailConfig extends BaseServiceConfigModel
 
     // Add this property to define which fields should be treated as dates
     protected $dates = [];
+
+    /**
+     * {@inheritdoc}
+     */
+    public function validate($data, $throwException = true)
+    {
+        Local::checkCommandAvailable($this->getAttribute('command'));
+
+        return parent::validate($data, $throwException);
+    }
 
     /**
      * @param array $schema

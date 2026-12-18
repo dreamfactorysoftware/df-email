@@ -3,6 +3,7 @@
 namespace DreamFactory\Core\Email\Services;
 
 use DreamFactory\Core\Exceptions\InternalServerErrorException;
+use DreamFactory\Core\Utility\ScriptingSetting;
 use Symfony\Component\Mailer\Transport\SendmailTransport as SendmailTransport;
 use Config;
 use \Illuminate\Support\Arr;
@@ -15,6 +16,7 @@ class Local extends BaseService
     protected function setTransport(array $config)
     {
         $command = Arr::get($config, 'command');
+        static::checkCommandAvailable($command);
         // old usage of mail config and env may be set to smtp
         if (empty($command) && ('smtp' == Config::get('mail.driver'))) {
             $host = Config::get('mail.host');
@@ -25,6 +27,24 @@ class Local extends BaseService
             $this->transport = Smtp::getTransport($host, $port, $encryption, $username, $password);
         } else {
             $this->transport = static::getTransport($command);
+        }
+    }
+
+    /**
+     * Refuses a mail command set in the service configuration while all scripting is disabled for this instance.
+     * Without one, the service uses SENDMAIL_DEFAULT_COMMAND or the standard sendmail command.
+     *
+     * @param mixed $command
+     *
+     * @throws \DreamFactory\Core\Exceptions\ServiceUnavailableException
+     */
+    public static function checkCommandAvailable($command)
+    {
+        if (is_string($command) && '' !== trim($command)) {
+            ScriptingSetting::check(
+                'A mail command in the service configuration',
+                'Leave the command empty to use the default mail command of this instance.'
+            );
         }
     }
 
