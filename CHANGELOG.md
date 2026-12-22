@@ -3,6 +3,8 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Changed
+- With `DF_SCRIPTING_DISABLE=all`, a local email service uses the mail command of the instance; a command in the service configuration is refused (503).
 
 ## [0.14.2] - 2026-11-18
 - Stability and reliability improvements.

@@ -8,6 +8,13 @@ If you want the full DreamFactory platform, visit the main [DreamFactory reposit
 
 DreamFactory is a secure, self-hosted enterprise data access platform that provides governed API access to any data source, connecting enterprise applications and on-prem LLMs with role-based access and identity passthrough.
 
+## Turning off all scripting
+
+With `DF_SCRIPTING_DISABLE=all` (or `true`, `1`, `yes`, `on`), a local email service uses the mail command of the instance
+(`SENDMAIL_DEFAULT_COMMAND`, or the standard sendmail command). A `command` in the service configuration is then
+refused with a 503 when the configuration is saved and when mail is sent; leave it empty. With the setting unset, or
+naming only some engines, the command works as before.
+
 ## Documentation
 
 Documentation for the platform can be found on the [DreamFactory wiki](http://wiki.dreamfactory.com).
